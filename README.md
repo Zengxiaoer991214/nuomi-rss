@@ -1,4 +1,10 @@
-# 热搜聚合门户网站 (NuoMi)
+# NuoMi-RSS
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/Zengxiaoer991214/nuomi-rss?style=social)](https://github.com/Zengxiaoer991214/nuomi-rss/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/Zengxiaoer991214/nuomi-rss)](https://github.com/Zengxiaoer991214/nuomi-rss/issues)
+
+> 热搜聚合门户网站 - 一站式获取全网热点信息
 
 ## 项目概述
 
@@ -11,35 +17,38 @@
 - **学习价值**: 了解各平台热点趋势，把握技术和社会动向
 - **展示价值**: 完整的项目作品，体现全栈开发能力
 
+### 项目演示
+
+![项目截图](https://via.placeholder.com/800x400?text=NuoMi-RSS+项目截图)
+
+> 注：实际使用时请替换为真实项目截图
+
 ## 技术架构
 
 ### 整体架构图
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     前端展示层 (Vue 3)                     │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐          │
-│  │  热搜列表   │ │  平台切换   │ │  搜索过滤   │          │
-│  └─────────────┘ └─────────────┘ └─────────────┘          │
-├─────────────────────────────────────────────────────────────┤
-│                    API 接口层 (Python)                     │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐          │
-│  │  热搜API    │ │  平台API    │ │  统计API    │          │
-│  └─────────────┘ └─────────────┘ └─────────────┘          │
-├─────────────────────────────────────────────────────────────┤
-│                   数据采集层 (Python)                      │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐          │
-│  │  GitHub爬虫 │ │  掘金爬虫   │ │  V2EX爬虫   │          │
-│  └─────────────┘ └─────────────┘ └─────────────┘          │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐          │
-│  │  知乎爬虫   │ │  微博爬虫   │ │  定时调度   │          │
-│  └─────────────┘ └─────────────┘ └─────────────┘          │
-├─────────────────────────────────────────────────────────────┤
-│                    数据存储层                               │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐          │
-│  │ PostgreSQL  │ │    Redis    │ │  日志文件   │          │
-│  │  (热搜数据) │ │   (缓存)    │ │   (系统)    │          │
-│  └─────────────┘ └─────────────┘ └─────────────┘          │
-└─────────────────────────────────────────────────────────────┘
+
+```mermaid
+graph TD
+    subgraph 前端展示层[前端展示层 Vue 3]
+        A1[热搜列表] --- A2[平台切换] --- A3[搜索过滤]
+    end
+    
+    subgraph API接口层[API 接口层 Python]
+        B1[热搜API] --- B2[平台API] --- B3[统计API]
+    end
+    
+    subgraph 数据采集层[数据采集层 Python]
+        C1[GitHub爬虫] --- C2[掘金爬虫] --- C3[V2EX爬虫]
+        C4[知乎爬虫] --- C5[微博爬虫] --- C6[定时调度]
+    end
+    
+    subgraph 数据存储层[数据存储层]
+        D1[PostgreSQL 热搜数据] --- D2[Redis 缓存] --- D3[日志文件 系统]
+    end
+    
+    前端展示层 --> API接口层
+    API接口层 --> 数据采集层
+    数据采集层 --> 数据存储层
 ```
 
 ### 技术栈选型
@@ -221,25 +230,26 @@ nuomi/
 ### 本地开发
 ```bash
 # 1. 克隆项目
-git clone <repository-url>
-cd nuomi
+git clone https://github.com/Zengxiaoer991214/nuomi-rss.git
+cd nuomi-rss
 
 # 2. 启动数据库服务
+cd deployment
 docker-compose up -d postgres redis
 
 # 3. 启动后端服务
-cd backend-api
+cd ../backend
 pip install -r requirements.txt
-uvicorn main:app --reload
+uvicorn app.main:app --reload
 
 # 4. 启动前端服务
-cd frontend-web
+cd ../frontend
 npm install
 npm run dev
 
 # 5. 启动数据采集服务
-cd data-collector
-python scheduler.py
+cd ../crawler
+python main.py
 ```
 
 ## 贡献指南
@@ -250,17 +260,21 @@ python scheduler.py
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 打开 Pull Request
 
+### 贡献者
+
+<a href="https://github.com/Zengxiaoer991214/nuomi-rss/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Zengxiaoer991214/nuomi-rss" />
+</a>
+
 ## 许可证
 
 本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
 
 ## 联系方式
 
-- 项目维护者: [Your Name]
-- 邮箱: [your.email@example.com]
-- 项目链接: [https://github.com/yourusername/nuomi](https://github.com/yourusername/nuomi)
+- 项目维护者: Zengxiaoer991214
+- 项目链接: [https://github.com/Zengxiaoer991214/nuomi-rss](https://github.com/Zengxiaoer991214/nuomi-rss)
 
 ---
 
-**注意**: 本项目仅用于学习和技术研究目的，请遵守相关网站的robots.txt协议和使用条款。#   n u o m i - r s s  
- 
+**注意**: 本项目仅用于学习和技术研究目的，请遵守相关网站的robots.txt协议和使用条款。
