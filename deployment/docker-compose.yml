@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # 后端API服务
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: nuomi-backend
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../backend:/app
+      - backend_data:/app/data
+    environment:
+      - ENVIRONMENT=production
+      - DATABASE_URL=sqlite:///./data/nuomi.db
+      - LOG_LEVEL=info
+    networks:
+      - nuomi-network
+
+  # 爬虫服务
+  crawler:
+    build:
+      context: ../crawler
+      dockerfile: Dockerfile
+    container_name: nuomi-crawler
+    restart: always
+    volumes:
+      - ../crawler:/app
+      - crawler_data:/app/data
+    environment:
+      - ENVIRONMENT=production
+      - DATABASE_URL=sqlite:///./data/nuomi.db
+      - LOG_LEVEL=info
+      - SCHEDULE_INTERVAL=1800  # 爬虫调度间隔，单位秒
+    networks:
+      - nuomi-network
+    depends_on:
+      - backend
+
+  # 前端服务
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: nuomi-frontend
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ../frontend:/app
+      - frontend_build:/app/dist
+    networks:
+      - nuomi-network
+    depends_on:
+      - backend
+
+networks:
+  nuomi-network:
+    driver: bridge
+
+volumes:
+  backend_data:
+  crawler_data:
+  frontend_build:

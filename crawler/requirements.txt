@@ -1,0 +1,22 @@
+# 爬虫项目依赖
+# 基础依赖
+requests>=2.28.1
+beautifulsoup4>=4.11.1
+lxml>=4.9.1
+pydantic>=1.10.2
+python-dotenv>=0.21.0
+
+# 数据库
+sqlalchemy>=1.4.41
+
+# Redis（用于分布式爬虫和任务队列）
+redis>=4.3.4
+
+# 日期时间处理
+python-dateutil>=2.8.2
+
+# 并发和异步
+futures>=3.0.5
+
+# 日志处理
+colorlog>=6.7.0
